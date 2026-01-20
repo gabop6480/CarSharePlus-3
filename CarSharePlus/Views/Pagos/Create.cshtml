@@ -1,0 +1,79 @@
+﻿@model CarSharePlusShared.Models.Pago
+
+@{
+    ViewData["Title"] = "Registrar Pago";
+}
+
+<h2>@ViewData["Title"]</h2>
+<hr />
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<form asp-action="Create" method="post">
+
+    <input type="hidden" asp-for="ReservaId" />
+
+    <!-- INFO DE LA RESERVA -->
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">Detalle de la Reserva</h5>
+
+            <p class="mb-1">
+                <strong>Usuario:</strong>
+                @Model.Reserva?.Usuario?.Nombre
+            </p>
+
+            <p class="mb-1">
+                <strong>Vehículo:</strong>
+                @Model.Reserva?.Vehiculo?.Placa
+            </p>
+
+            <p class="mb-1">
+                <strong>Desde:</strong>
+                @Model.Reserva?.FechaInicio.ToString("g")
+            </p>
+
+            <p class="mb-1">
+                <strong>Hasta:</strong>
+                @Model.Reserva?.FechaFin.ToString("g")
+            </p>
+        </div>
+    </div>
+
+    <!-- MONTO -->
+    <div class="form-group mb-3">
+        <label asp-for="Monto" class="form-label"></label>
+        <input asp-for="Monto" class="form-control" readonly />
+        <span asp-validation-for="Monto" class="text-danger"></span>
+    </div>
+
+    <!-- MÉTODO DE PAGO -->
+    <div class="form-group mb-3">
+        <label asp-for="Metodo" class="form-label"></label>
+        <select asp-for="Metodo" class="form-select">
+            <option value="">-- Seleccione --</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia</option>
+        </select>
+        <span asp-validation-for="Metodo" class="text-danger"></span>
+    </div>
+
+    <!-- FECHA DEL PAGO -->
+    <div class="form-group mb-3">
+        <label asp-for="FechaPago" class="form-label">Fecha del Pago</label>
+        <input asp-for="FechaPago" class="form-control" type="datetime-local" readonly />
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Guardar Pago</button>
+        <a asp-action="MisPagos" class="btn btn-secondary">Volver</a>
+    </div>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
