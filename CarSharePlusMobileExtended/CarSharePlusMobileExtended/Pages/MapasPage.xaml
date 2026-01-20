@@ -17,7 +17,7 @@
         <maps:Map x:Name="map"
                   Grid.Row="1"
                   MapType="Street"
-                  IsShowingUser="True"
+                  IsShowingUser="False"
                   VerticalOptions="FillAndExpand"
                   HorizontalOptions="FillAndExpand" />
     </Grid>

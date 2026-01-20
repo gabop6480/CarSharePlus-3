@@ -11,7 +11,11 @@ namespace CarSharePlusMobileExtended
 {
     public static class MauiProgram
     {
-        const string BaseUrl = "https://b2l2fv2j-7080.brs.devtunnels.ms/";
+        #if ANDROID
+        const string BaseUrl = "http://10.0.2.2:5136";
+#else
+        const string BaseUrl = "http://localhost:5136";
+#endif
 
         public static MauiApp CreateMauiApp()
         {
